@@ -31,18 +31,18 @@
   <h1>JEHA RAKINDO</h1>
   <select id="bulan" style="padding:8px;border-radius:8px;">
   <option value="DESEMBER">Desember 2026</option>
-  <option value="JANUARI 2027">Januari 2027</option>
-  <option value="FEBRUARI 2027">Februari 2027</option>
-  <option value="MARET 2027">Maret 2027</option>
-  <option value="APRIL 2027">April 2027</option>
-  <option value="MEI 2027">Mei 2027</option>
-  <option value="JUNI 2027">Juni 2027</option>
-  <option value="JULI 2027">Juli 2027</option>
-  <option value="AGUSTUS 2027">Agustus 2027</option>
-  <option value="SEPTEMBER 2027">September 2027</option>
-  <option value="OKTOBER 2027">Oktober 2027</option>
-  <option value="NOVEMBER 2027">November 2027</option>
-  <option value="DESEMBER 2027">Desember 2027</option>
+  <option value="JANUARI2027">Januari2027</option>
+  <option value="FEBRUARI2027">Februari2027</option>
+  <option value="MARET2027">Maret2027</option>
+  <option value="APRIL2027">April2027</option>
+  <option value="MEI2027">Mei2027</option>
+  <option value="JUNI2027">Juni2027</option>
+  <option value="JULI2027">Juli2027</option>
+  <option value="AGUSTUS2027">Agustus2027</option>
+  <option value="SEPTEMBER2027">September2027</option>
+  <option value="OKTOBER2027">Oktober2027</option>
+  <option value="NOVEMBER2027">November2027</option>
+  <option value="DESEMBER2027">Desember2027</option>
 </select>
  <div class="sub" id="judulBulan">RINGKASAN LAPORAN KEUANGAN • Desember</div>
 <button onclick="load()" style="padding:10px 18px;background:#0f172a;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer;margin-bottom:20px">🔄 Refresh Data</button>
@@ -73,7 +73,7 @@
   <div id="status"></div>
 </div>
 <script>
-let currentSheet = "JANUARI 2027";
+let currentSheet = "JANUARI2027";
 function getCSV_URL(){
   return "https://docs.google.com/spreadsheets/d/1u1eKvI9S9t4T41QBU--2BX120Hs8uBg8j0bFxNYJBFs/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent(currentSheet);
 function rp(n){ return "Rp " + Math.round(n).toLocaleString("id-ID"); }
