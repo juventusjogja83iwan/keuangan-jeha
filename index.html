@@ -29,7 +29,25 @@
 <body>
 <div class="wrap">
   <h1>JEHA RAKINDO</h1>
-  <div class="sub">RINGKASAN LAPORAN KEUANGAN • Desember</div>
+  <select id="bulan" style="padding:8px;border-radius:8px;">
+  <option value="DESEMBER">Desember 2026</option>
+  <option value="JANUARI 2027">Januari 2027</option>
+  <option value="FEBRUARI 2027">Februari 2027</option>
+  <option value="MARET 2027">Maret 2027</option>
+  <option value="APRIL 2027">April 2027</option>
+  <option value="MEI 2027">Mei 2027</option>
+  <option value="JUNI 2027">Juni 2027</option>
+  <option value="JULI 2027">Juli 2027</option>
+  <option value="AGUSTUS 2027">Agustus 2027</option>
+  <option value="SEPTEMBER 2027">September 2027</option>
+  <option value="OKTOBER 2027">Oktober 2027</option>
+  <option value="NOVEMBER 2027">November 2027</option>
+  <option value="DESEMBER 2027">Desember 2027</option>
+</select>
+ <div class="sub" id="judulBulan">RINGKASAN LAPORAN KEUANGAN • Desember</div>
+ document.getElementById("bulan").addEventListener("change", function(){
+  currentSheet = this.value;
+  document.getElementById("judulBulan").textContent = "RINGKASAN LAPORAN KEUANGAN • " + this.options[this.selectedIndex].text;
 <button onclick="load()" style="padding:10px 18px;background:#0f172a;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer;margin-bottom:20px">🔄 Refresh Data</button>
   <div class="grid">
     <div class="card"><div class="head green">LAPORAN KEUANGAN OMSET</div><div class="body">
@@ -58,7 +76,9 @@
   <div id="status"></div>
 </div>
 <script>
-const CSV_URL = "https://docs.google.com/spreadsheets/d/1uleKViS99t4T4IQBU--2BXI2OHsBu8q5jo8fxhYJBFs/gviz/tq?tqx=out:csv&sheet=DESEMBER";
+let currentSheet = "DESEMBER";
+function getCSV_URL(){
+  return "https://docs.google.com/spreadsheets/d/1u1eKvI9S9t4T41QBU--2BX120Hs8uBg8j0bFxNYJBFs/gviz/tq?tqx=out:csv&sheet=" + currentSheet;
 function rp(n){ return "Rp " + Math.round(n).toLocaleString("id-ID"); }
 function ambilAngka(teks){
   if(!teks) return 0;
@@ -80,7 +100,7 @@ function parseCSV(text){
 }
 async function load(){
   try{
-    let url = CSV_URL + "&t=" + Date.now();
+    let url = getCSV_URL() + "&t=" + Date.now();
     let res = await fetch(url, {cache:"no-store"});
     let text = await res.text();
     if(text.trim().startsWith("<")) throw new Error("Sheet belum di-share Anyone with link");
